@@ -73,7 +73,7 @@ button.p,button.on{background:var(--accent);color:var(--onaccent);border-color:v
 #hs .add .t{font-weight:700}
 #hn{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 #hc{display:flex;gap:8px;flex-wrap:wrap}
-#hb{font-size:14px}#hs #ib{margin:0}
+#hb{font-size:14px;white-space:nowrap}#dl,#undo{font-size:10px;padding:3px 6px;min-height:26px;white-space:nowrap}#dl{line-height:1.2;padding:2px 8px}#zo,#zi{font-size:13px;padding:0;width:26px;min-height:26px;line-height:1}#hs #ib{margin:0}
 .card .ed{position:absolute;top:4px;right:4px;min-height:30px;width:30px;padding:0;border:0;font-size:15px}
 .card .cs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:4px}
 </style>
@@ -83,7 +83,7 @@ button.p,button.on{background:var(--accent);color:var(--onaccent);border-color:v
 <div id="hs"><div id="ib"><span id="ibt"></span><button id="ibb"></button><button id="ibx" aria-label="إغلاق">×</button></div><div id="hg"></div>
 <div class="add"><div class="t">إضافة اسم جديد</div><input id="hn" maxlength="30" dir="auto" placeholder="اكتب الاسم"><div id="hc"></div><button id="ha" class="p">إضافة</button></div></div></div>
 <div id="app">
-<header><button id="hb" aria-label="الرئيسية">→ الرئيسية</button><h1 id="ttl">قلب القرآن</h1><button id="dl" aria-label="تحميل الصورة" title="تحميل الصورة">⬇</button><button id="undo" class="p">تراجع</button><button id="zo" aria-label="تصغير">−</button><button id="zi" aria-label="تكبير">+</button></header>
+<header><button id="hb" aria-label="الرئيسية">→ الرئيسية</button><h1 id="ttl">قلب القرآن</h1><button id="dl" aria-label="تحميل الصورة" title="تحميل الصورة">⬇ تحميل<br>الصورة</button><button id="undo" class="p">تراجع</button><button id="zo" aria-label="تصغير">−</button><button id="zi" aria-label="تكبير">+</button></header>
 <div class="tabs"><button id="t1" class="on">القلب</button><button id="t2">تحديد بالأجزاء</button><button id="t3">تحديد بالسور</button></div>
 <div id="v1"><canvas id="c" width="720" height="1368"></canvas></div>
 <div id="v2"><div class="tools"><button id="all">تحديد الكل</button><button id="none">إلغاء الكل</button></div><div id="list"></div></div>
