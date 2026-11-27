@@ -173,8 +173,10 @@ function buildHome(){
  const hc=$('hc');hc.innerHTML='';
  COLORS.forEach((h,i)=>{const b=document.createElement('button');b.className='sw'+(h==newColor?' on':'');b.style.background=h;b.setAttribute('aria-label','لون '+(i+1));b.onclick=()=>{newColor=h;buildHome()};hc.appendChild(b)})}
 function showHome(){editI=-1;$('app').style.display='none';$('home').style.display='flex';buildHome()}
-function openP(i){ci=i;loadCur();$('home').style.display='none';$('app').style.display='flex';tab(1);fit();(document.fonts?document.fonts.load(FF(40),nameTxt||'ا'):Promise.resolve()).catch(()=>{}).then(render)}
-$('hb').onclick=()=>{persist();ci=-1;showHome()};
+function openP(i){try{history.pushState({v:'app'},'')}catch(e){}ci=i;loadCur();$('home').style.display='none';$('app').style.display='flex';tab(1);fit();(document.fonts?document.fonts.load(FF(40),nameTxt||'ا'):Promise.resolve()).catch(()=>{}).then(render)}
+function leave(){persist();ci=-1;showHome()}
+$('hb').onclick=()=>{if(history.state&&history.state.v==='app'){history.back()}else leave()};
+addEventListener('popstate',()=>{if($('app').style.display!=='none'&&$('home').style.display==='none')leave()});
 $('ha').onclick=()=>{const n=$('hn').value.trim();if(!n){$('hn').focus();return}profiles.push(newP(n,newColor));$('hn').value='';openP(profiles.length-1);persist()};
 $('hn').onkeydown=e=>{if(e.key==='Enter')$('ha').click()};
 function loadProfiles(){let d=null;try{d=JSON.parse(localStorage.getItem('heart-profiles')||'null')}catch(e){}
