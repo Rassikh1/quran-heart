@@ -73,22 +73,21 @@ button.p,button.on{background:var(--accent);color:var(--onaccent);border-color:v
 #hs .add .t{font-weight:700}
 #hn{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 #hc{display:flex;gap:8px;flex-wrap:wrap}
-#hb{font-size:14px}
+#hb{font-size:14px}#hs #ib{margin:0}
 .card .ed{position:absolute;top:4px;right:4px;min-height:30px;width:30px;padding:0;border:0;font-size:15px}
 .card .cs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:4px}
 </style>
 </head>
 <body>
 <div id="home"><header><h1>قلب القرآن</h1></header>
-<div id="hs"><div id="hg"></div>
+<div id="hs"><div id="ib"><span id="ibt"></span><button id="ibb"></button><button id="ibx" aria-label="إغلاق">×</button></div><div id="hg"></div>
 <div class="add"><div class="t">إضافة اسم جديد</div><input id="hn" maxlength="30" dir="auto" placeholder="اكتب الاسم"><div id="hc"></div><button id="ha" class="p">إضافة</button></div></div></div>
 <div id="app">
-<header><button id="hb" aria-label="الرئيسية">→ الرئيسية</button><h1 id="ttl">قلب القرآن</h1><button id="undo" class="p">تراجع</button><button id="zo" aria-label="تصغير">−</button><button id="zi" aria-label="تكبير">+</button></header>
+<header><button id="hb" aria-label="الرئيسية">→ الرئيسية</button><h1 id="ttl">قلب القرآن</h1><button id="dl" aria-label="تحميل الصورة" title="تحميل الصورة">⬇</button><button id="undo" class="p">تراجع</button><button id="zo" aria-label="تصغير">−</button><button id="zi" aria-label="تكبير">+</button></header>
 <div class="tabs"><button id="t1" class="on">القلب</button><button id="t2">تحديد بالأجزاء</button><button id="t3">تحديد بالسور</button></div>
 <div id="v1"><canvas id="c" width="720" height="1368"></canvas></div>
 <div id="v2"><div class="tools"><button id="all">تحديد الكل</button><button id="none">إلغاء الكل</button></div><div id="list"></div></div>
 <div id="v3"><div class="tools"><button id="sclr">إلغاء تلوين السور اليدوي</button></div><div id="slist"></div></div>
-<div id="ib"><span id="ibt"></span><button id="ibb"></button><button id="ibx" aria-label="إغلاق">×</button></div>
 <div id="info">فعّل «التحديد اليدوي» ثم اضغط على سورة لتلوينها، أو استخدم «تحديد بالأجزاء» أو «تحديد بالسور».</div>
 <div id="mb"><span>التحديد اليدوي بالضغط على السورة:</span><button id="my">نعم</button><button id="mn" class="on">لا</button></div>
 <div id="pal"></div>
@@ -174,6 +173,7 @@ function buildHome(){
  COLORS.forEach((h,i)=>{const b=document.createElement('button');b.className='sw'+(h==newColor?' on':'');b.style.background=h;b.setAttribute('aria-label','لون '+(i+1));b.onclick=()=>{newColor=h;buildHome()};hc.appendChild(b)})}
 function showHome(){editI=-1;$('app').style.display='none';$('home').style.display='flex';buildHome()}
 function openP(i){try{history.pushState({v:'app'},'')}catch(e){}ci=i;loadCur();$('home').style.display='none';$('app').style.display='flex';tab(1);fit();(document.fonts?document.fonts.load(FF(40),nameTxt||'ا'):Promise.resolve()).catch(()=>{}).then(render)}
+$('dl').onclick=()=>{cv.toBlob(b=>{if(!b)return;const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='qalb-alquran.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)},'image/png')};
 function leave(){persist();ci=-1;showHome()}
 $('hb').onclick=()=>{if(history.state&&history.state.v==='app'){history.back()}else leave()};
 addEventListener('popstate',()=>{if($('app').style.display!=='none'&&$('home').style.display==='none')leave()});
