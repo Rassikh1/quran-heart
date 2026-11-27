@@ -166,8 +166,8 @@ let dp=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('inst').style.display=''});
 addEventListener('appinstalled',()=>{$('inst').style.display='none'});
 const ios=/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone;
-if(ios)$('inst').style.display='';
-$('inst').onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null;$('inst').style.display='none'}else alert('لتثبيت التطبيق: اضغط زر المشاركة في Safari ثم «إضافة إلى الشاشة الرئيسية».')};
+if(!matchMedia('(display-mode: standalone)').matches)$('inst').style.display='';
+$('inst').onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null;$('inst').style.display='none'}else alert('لتثبيت التطبيق: افتح الرابط في Chrome، ثم اضغط القائمة ⋮ واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». على آيفون: افتحه في Safari ثم زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».')};
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 </script>
