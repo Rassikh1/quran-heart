@@ -74,6 +74,8 @@ button.p,button.on{background:var(--accent);color:var(--onaccent);border-color:v
 #hn{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 #hc{display:flex;gap:8px;flex-wrap:wrap}
 #hb{font-size:14px}
+.card .ed{position:absolute;top:4px;right:4px;min-height:30px;width:30px;padding:0;border:0;font-size:15px}
+.card .cs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:4px}
 </style>
 </head>
 <body>
@@ -156,20 +158,23 @@ const newP=(n,c)=>({n:n||'',c:c||'#0f6b6b',q:[],m:[]});
 function saveCur(){const p=profiles[ci];if(!p)return;p.n=nameTxt;p.c=nameColor;p.q=[...sel];p.m=[...man]}
 function loadCur(){const p=profiles[ci];if(!p)return;nameTxt=p.n||'';nameColor=p.c||'#0f6b6b';sel=new Map(p.q);man=new Map(p.m);undo=[];$('ttl').textContent=nameTxt.trim()||'قلب القرآن';sync();render()}
 function surahCount(p){const o=sel;sel=new Map(p.q);const c=cover();sel=o;for(const [k] of p.m)c[k]={n:AY[k]};let n=0;for(const k in c)if(c[k].n>=AY[k])n++;return n}
+let editI=-1;
 function buildHome(){
  const g=$('hg');g.innerHTML='';
  if(!profiles.length){g.innerHTML='<div class="empty">لا توجد أسماء بعد — أضف اسمًا من الأسفل</div>'}
  profiles.forEach((p,i)=>{const d=document.createElement('div');d.className='card';d.style.setProperty('--cc',p.c);
-  d.innerHTML='<div class="nm"></div><div class="ct">'+surahCount(p)+' من 114 سورة</div><div class="ct">'+p.q.length+' من 240 ربع</div><button class="x" aria-label="حذف">✕</button>';
+  d.innerHTML='<div class="nm"></div><div class="ct">'+surahCount(p)+' من 114 سورة</div><div class="ct">'+p.q.length+' من 240 ربع</div><button class="x" aria-label="حذف">✕</button><button class="ed" aria-label="تغيير اللون">🎨</button>';
+  if(i==editI){const r=document.createElement('div');r.className='cs';COLORS.forEach(h=>{const b=document.createElement('button');b.className='sw sm'+(h==p.c?' on':'');b.style.background=h;b.setAttribute('aria-label','لون');b.onclick=e=>{e.stopPropagation();p.c=h;persist();buildHome()};r.appendChild(b)});d.appendChild(r)}
+  d.querySelector('.ed').onclick=e=>{e.stopPropagation();editI=editI==i?-1:i;buildHome()};
   d.querySelector('.nm').textContent=p.n.trim()||'بدون اسم';
   d.onclick=()=>openP(i);
   d.querySelector('.x').onclick=e=>{e.stopPropagation();if(!confirm('حذف «'+(p.n||'بدون اسم')+'» وكل بياناته؟'))return;profiles.splice(i,1);ci=-1;persist();buildHome()};
   g.appendChild(d)});
  const hc=$('hc');hc.innerHTML='';
  COLORS.forEach((h,i)=>{const b=document.createElement('button');b.className='sw'+(h==newColor?' on':'');b.style.background=h;b.setAttribute('aria-label','لون '+(i+1));b.onclick=()=>{newColor=h;buildHome()};hc.appendChild(b)})}
-function showHome(){$('app').style.display='none';$('home').style.display='flex';buildHome()}
+function showHome(){editI=-1;$('app').style.display='none';$('home').style.display='flex';buildHome()}
 function openP(i){ci=i;loadCur();$('home').style.display='none';$('app').style.display='flex';tab(1);fit();(document.fonts?document.fonts.load(FF(40),nameTxt||'ا'):Promise.resolve()).catch(()=>{}).then(render)}
-$('hb').onclick=()=>{persist();showHome()};
+$('hb').onclick=()=>{persist();ci=-1;showHome()};
 $('ha').onclick=()=>{const n=$('hn').value.trim();if(!n){$('hn').focus();return}profiles.push(newP(n,newColor));$('hn').value='';openP(profiles.length-1);persist()};
 $('hn').onkeydown=e=>{if(e.key==='Enter')$('ha').click()};
 function loadProfiles(){let d=null;try{d=JSON.parse(localStorage.getItem('heart-profiles')||'null')}catch(e){}
