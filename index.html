@@ -243,7 +243,7 @@ $('ibx').onclick=()=>{ib.style.display='none';try{localStorage.setItem('heart-ib
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;showIb('install')});
 addEventListener('appinstalled',()=>{ib.style.display='none'});
 if(inApp)showIb('chrome');else if(ios)showIb('install');
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;location.reload()}});addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}))}
 </script>
 </body>
 </html>
