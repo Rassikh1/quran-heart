@@ -50,14 +50,16 @@ button.p,button.on{background:var(--accent);color:var(--onaccent);border-color:v
 .q .t{font-weight:500;font-size:14px}
 .dot{width:12px;height:12px;border-radius:50%;flex:0 0 auto}
 .kids{display:none}.open>.kids{display:block}
+#ib{display:none;align-items:center;gap:8px;margin:6px 10px;padding:8px 10px;border:1.5px solid #c9a227;border-radius:14px;background:var(--bar);color:#c9a227;font-size:13px}#ib.g{border-color:#2e9e5b;color:#2e9e5b}#ib span{flex:1}#ibb{background:#c9a227;color:#1b1500;border-color:#c9a227;font-weight:700;white-space:nowrap}#ib.g #ibb{background:transparent;color:#2e9e5b;border-color:#2e9e5b}#ibx{border:0;font-size:24px;min-height:0;padding:0 6px;color:var(--mut)}
 </style>
 </head>
 <body>
-<header><h1>قلب القرآن</h1><button id="inst" class="p" style="display:none">تثبيت</button><button id="undo" class="p">تراجع</button><button id="zo" aria-label="تصغير">−</button><button id="zi" aria-label="تكبير">+</button></header>
+<header><h1>قلب القرآن</h1><button id="undo" class="p">تراجع</button><button id="zo" aria-label="تصغير">−</button><button id="zi" aria-label="تكبير">+</button></header>
 <div class="tabs"><button id="t1" class="on">القلب</button><button id="t2">تحديد بالأجزاء</button><button id="t3">تحديد بالسور</button></div>
 <div id="v1"><canvas id="c" width="720" height="1258"></canvas></div>
 <div id="v2"><div class="tools"><button id="all">تحديد الكل</button><button id="none">إلغاء الكل</button></div><div id="list"></div></div>
 <div id="v3"><div class="tools"><button id="sclr">إلغاء تلوين السور اليدوي</button></div><div id="slist"></div></div>
+<div id="ib"><span id="ibt"></span><button id="ibb"></button><button id="ibx" aria-label="إغلاق">×</button></div>
 <div id="info">فعّل «التحديد اليدوي» ثم اضغط على سورة لتلوينها، أو استخدم «تحديد بالأجزاء» أو «تحديد بالسور».</div>
 <div id="mb"><span>التحديد اليدوي بالضغط على السورة:</span><button id="my">نعم</button><button id="mn" class="on">لا</button></div>
 <div id="pal"></div>
@@ -163,13 +165,19 @@ img.onload=()=>{ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);ctx.drawImage(img,0,0
  sync();render();fit()};
 img.src=SRC;
 let dp=null;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('inst').style.display=''});
-addEventListener('appinstalled',()=>{$('inst').style.display='none'});
-const ios=/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone;
-if(!matchMedia('(display-mode: standalone)').matches)$('inst').style.display='';
-$('inst').onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null;$('inst').style.display='none'}else alert('لتثبيت التطبيق: افتح الرابط في Chrome، ثم اضغط القائمة ⋮ واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». على آيفون: افتحه في Safari ثم زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».')};
+const ib=$('ib'),ibt=$('ibt'),ibb=$('ibb');
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const inApp=/FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\/|MicroMessenger|Snapchat|TikTok|; wv\)/i.test(navigator.userAgent);
+const ios=/iphone|ipad/i.test(navigator.userAgent);
+let hid=false;try{hid=Date.now()-(+localStorage.getItem('heart-ib')||0)<6048e5}catch(e){}
+function showIb(mode){if(standalone||hid)return;ib.className=mode=='chrome'?'g':'';ib.style.display='flex';
+ if(mode=='chrome'){ibt.textContent='إن لم يظهر لك زر «تثبيت» هنا في الأسفل، فانسخ الرابط وافتحه في Chrome';ibb.textContent='فتح في Chrome';ibb.onclick=()=>{location.href='intent://'+location.host+location.pathname+location.search+'#Intent;scheme=https;package=com.android.chrome;end'}}
+ else{ibt.textContent='ثبّت «قلب القرآن» على شاشتك الرئيسية';ibb.textContent='تثبيت';ibb.onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null;ib.style.display='none'}else alert(ios?'في Safari: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».':'اضغط القائمة ⋮ في Chrome ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».')}}}
+$('ibx').onclick=()=>{ib.style.display='none';try{localStorage.setItem('heart-ib',Date.now())}catch(e){}};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;showIb('install')});
+addEventListener('appinstalled',()=>{ib.style.display='none'});
+if(inApp)showIb('chrome');else if(ios)showIb('install');
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-
 </script>
 </body>
 </html>
